@@ -6,21 +6,21 @@
 -- =========================================
 
 -- Imports de todos os módulos
-local Services = require(script.Parent:WaitForChild("src"):WaitForChild("Core"):WaitForChild("Services"))
-local Constants = require(script.Parent:WaitForChild("src"):WaitForChild("Core"):WaitForChild("Constants"))
-local Network = require(script.Parent:WaitForChild("src"):WaitForChild("Core"):WaitForChild("Network"))
+local Services = require(script.Parent:WaitForChild("Core"):WaitForChild("Services"))
+local Constants = require(script.Parent:WaitForChild("Core"):WaitForChild("Constants"))
+local Network = require(script.Parent:WaitForChild("Core"):WaitForChild("Network"))
 
-local UIManager = require(script.Parent:WaitForChild("src"):WaitForChild("UI"):WaitForChild("Main"))
-local Components = require(script.Parent:WaitForChild("src"):WaitForChild("UI"):WaitForChild("Components"))
+local UIManager = require(script.Parent:WaitForChild("UI"):WaitForChild("Main"))
+local Components = require(script.Parent:WaitForChild("UI"):WaitForChild("Components"))
 
-local AutoKick = require(script.Parent:WaitForChild("src"):WaitForChild("Features"):WaitForChild("AutoKick"))
-local AutoTrain = require(script.Parent:WaitForChild("src"):WaitForChild("Features"):WaitForChild("AutoTrain"))
-local AutoCollect = require(script.Parent:WaitForChild("src"):WaitForChild("Features"):WaitForChild("AutoCollect"))
-local Movement = require(script.Parent:WaitForChild("src"):WaitForChild("Features"):WaitForChild("Movement"))
-local Speed = require(script.Parent:WaitForChild("src"):WaitForChild("Features"):WaitForChild("Speed"))
+local AutoKick = require(script.Parent:WaitForChild("Features"):WaitForChild("AutoKick"))
+local AutoTrain = require(script.Parent:WaitForChild("Features"):WaitForChild("AutoTrain"))
+local AutoCollect = require(script.Parent:WaitForChild("Features"):WaitForChild("AutoCollect"))
+local Movement = require(script.Parent:WaitForChild("Features"):WaitForChild("Movement"))
+local Speed = require(script.Parent:WaitForChild("Features"):WaitForChild("Speed"))
 
-local Helpers = require(script.Parent:WaitForChild("src"):WaitForChild("Utils"):WaitForChild("Helpers"))
-local Validation = require(script.Parent:WaitForChild("src"):WaitForChild("Utils"):WaitForChild("Validation"))
+local Helpers = require(script.Parent:WaitForChild("Utils"):WaitForChild("Helpers"))
+local Validation = require(script.Parent:WaitForChild("Utils"):WaitForChild("Validation"))
 
 -- ============================================
 -- INICIALIZAR INTERFACE

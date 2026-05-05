@@ -8,7 +8,11 @@
 -- Detectar se está sendo executado corretamente
 local success, result = pcall(function()
 	-- Executa o módulo principal
-	return require(script:WaitForChild("src"):WaitForChild("Main"))
+	local srcFolder = script:FindFirstChild("src") or (script.Parent and script.Parent:FindFirstChild("src"))
+	if not srcFolder then
+		error("Diretório 'src' não encontrado. Coloque o script e a pasta 'src' juntos.")
+	end
+	return require(srcFolder:WaitForChild("Main"))
 end)
 
 if not success then
