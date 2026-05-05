@@ -6,21 +6,26 @@
 -- =========================================
 
 -- Imports de todos os módulos
-local Services = require(script.Parent:WaitForChild("Core"):WaitForChild("Services"))
-local Constants = require(script.Parent:WaitForChild("Core"):WaitForChild("Constants"))
-local Network = require(script.Parent:WaitForChild("Core"):WaitForChild("Network"))
+local ROOT = (script and script:FindFirstAncestor("src")) or _G.__HOC_NOC_KICKLUCKY_SRC_ROOT
+if not ROOT then
+	error("Diretório 'src' não encontrado. O script deve estar dentro da pasta src.")
+end
 
-local UIManager = require(script.Parent:WaitForChild("UI"):WaitForChild("Main"))
-local Components = require(script.Parent:WaitForChild("UI"):WaitForChild("Components"))
+local Services = require(ROOT:WaitForChild("Core"):WaitForChild("Services"))
+local Constants = require(ROOT:WaitForChild("Core"):WaitForChild("Constants"))
+local Network = require(ROOT:WaitForChild("Core"):WaitForChild("Network"))
 
-local AutoKick = require(script.Parent:WaitForChild("Features"):WaitForChild("AutoKick"))
-local AutoTrain = require(script.Parent:WaitForChild("Features"):WaitForChild("AutoTrain"))
-local AutoCollect = require(script.Parent:WaitForChild("Features"):WaitForChild("AutoCollect"))
-local Movement = require(script.Parent:WaitForChild("Features"):WaitForChild("Movement"))
-local Speed = require(script.Parent:WaitForChild("Features"):WaitForChild("Speed"))
+local UIManager = require(ROOT:WaitForChild("UI"):WaitForChild("Main"))
+local Components = require(ROOT:WaitForChild("UI"):WaitForChild("Components"))
 
-local Helpers = require(script.Parent:WaitForChild("Utils"):WaitForChild("Helpers"))
-local Validation = require(script.Parent:WaitForChild("Utils"):WaitForChild("Validation"))
+local AutoKick = require(ROOT:WaitForChild("Features"):WaitForChild("AutoKick"))
+local AutoTrain = require(ROOT:WaitForChild("Features"):WaitForChild("AutoTrain"))
+local AutoCollect = require(ROOT:WaitForChild("Features"):WaitForChild("AutoCollect"))
+local Movement = require(ROOT:WaitForChild("Features"):WaitForChild("Movement"))
+local Speed = require(ROOT:WaitForChild("Features"):WaitForChild("Speed"))
+
+local Helpers = require(ROOT:WaitForChild("Utils"):WaitForChild("Helpers"))
+local Validation = require(ROOT:WaitForChild("Utils"):WaitForChild("Validation"))
 
 -- ============================================
 -- INICIALIZAR INTERFACE

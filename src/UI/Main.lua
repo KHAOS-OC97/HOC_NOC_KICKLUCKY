@@ -2,10 +2,15 @@
 -- GERENCIADOR DE UI PRINCIPAL
 -- =========================================
 
-local Services = require(script.Parent.Parent:WaitForChild("Core"):WaitForChild("Services"))
-local Constants = require(script.Parent.Parent:WaitForChild("Core"):WaitForChild("Constants"))
-local Components = require(script.Parent:WaitForChild("Components"))
-local TabsSystem = require(script.Parent:WaitForChild("Tabs"))
+local ROOT = (script and script:FindFirstAncestor("src")) or _G.__HOC_NOC_KICKLUCKY_SRC_ROOT
+if not ROOT then
+	error("Diretório 'src' não encontrado. O script deve estar dentro da pasta src.")
+end
+
+local Services = require(ROOT:WaitForChild("Core"):WaitForChild("Services"))
+local Constants = require(ROOT:WaitForChild("Core"):WaitForChild("Constants"))
+local Components = require(ROOT:WaitForChild("UI"):WaitForChild("Components"))
+local TabsSystem = require(ROOT:WaitForChild("UI"):WaitForChild("Tabs"))
 local UIManager = {}
 
 local Theme = Constants.Theme

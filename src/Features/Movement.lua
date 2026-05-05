@@ -2,8 +2,13 @@
 -- SISTEMA DE MOVIMENTO
 -- =========================================
 
-local Services = require(script.Parent.Parent:WaitForChild("Core"):WaitForChild("Services"))
-local Constants = require(script.Parent.Parent:WaitForChild("Core"):WaitForChild("Constants"))
+local ROOT = (script and script:FindFirstAncestor("src")) or _G.__HOC_NOC_KICKLUCKY_SRC_ROOT
+if not ROOT then
+	error("Diretório 'src' não encontrado. O script deve estar dentro da pasta src.")
+end
+
+local Services = require(ROOT:WaitForChild("Core"):WaitForChild("Services"))
+local Constants = require(ROOT:WaitForChild("Core"):WaitForChild("Constants"))
 local Movement = {}
 
 -- ====== TELETRANSPORTE FORÇADO ======

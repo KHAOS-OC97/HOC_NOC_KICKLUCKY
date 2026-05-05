@@ -12,6 +12,7 @@ local success, result = pcall(function()
 	if not srcFolder then
 		error("Diretório 'src' não encontrado. Coloque o script e a pasta 'src' juntos.")
 	end
+	_G.__HOC_NOC_KICKLUCKY_SRC_ROOT = srcFolder
 	return require(srcFolder:WaitForChild("Main"))
 end)
 

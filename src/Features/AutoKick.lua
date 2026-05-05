@@ -2,10 +2,15 @@
 -- SISTEMA DE AUTO KICK
 -- =========================================
 
-local Services = require(script.Parent.Parent:WaitForChild("Core"):WaitForChild("Services"))
-local Network = require(script.Parent.Parent:WaitForChild("Core"):WaitForChild("Network"))
-local Constants = require(script.Parent.Parent:WaitForChild("Core"):WaitForChild("Constants"))
-local Movement = require(script.Parent:WaitForChild("Movement"))
+local ROOT = (script and script:FindFirstAncestor("src")) or _G.__HOC_NOC_KICKLUCKY_SRC_ROOT
+if not ROOT then
+	error("Diretório 'src' não encontrado. O script deve estar dentro da pasta src.")
+end
+
+local Services = require(ROOT:WaitForChild("Core"):WaitForChild("Services"))
+local Network = require(ROOT:WaitForChild("Core"):WaitForChild("Network"))
+local Constants = require(ROOT:WaitForChild("Core"):WaitForChild("Constants"))
+local Movement = require(ROOT:WaitForChild("Features"):WaitForChild("Movement"))
 local AutoKick = {}
 
 local autoKickActive = false

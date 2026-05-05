@@ -2,7 +2,12 @@
 -- GERENCIADOR DE REDE
 -- =========================================
 
-local Services = require(script.Parent:WaitForChild("Services"))
+local ROOT = (script and script:FindFirstAncestor("src")) or _G.__HOC_NOC_KICKLUCKY_SRC_ROOT
+if not ROOT then
+	error("Diretório 'src' não encontrado. O script deve estar dentro da pasta src.")
+end
+
+local Services = require(ROOT:WaitForChild("Core"):WaitForChild("Services"))
 local Network = {}
 
 local _network = nil

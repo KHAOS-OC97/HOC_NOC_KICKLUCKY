@@ -2,7 +2,12 @@
 -- SISTEMA DE ABAS (TABS)
 -- =========================================
 
-local Constants = require(script.Parent.Parent:WaitForChild("Core"):WaitForChild("Constants"))
+local ROOT = (script and script:FindFirstAncestor("src")) or _G.__HOC_NOC_KICKLUCKY_SRC_ROOT
+if not ROOT then
+	error("Diretório 'src' não encontrado. O script deve estar dentro da pasta src.")
+end
+
+local Constants = require(ROOT:WaitForChild("Core"):WaitForChild("Constants"))
 local TweenService = game:GetService("TweenService")
 local Tabs = {}
 
