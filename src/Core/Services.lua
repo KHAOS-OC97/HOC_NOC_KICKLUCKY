@@ -33,19 +33,26 @@ function Services:GetReplicatedStorage()
 end
 
 function Services:GetLocalPlayer()
-	return self:GetPlayers().LocalPlayer
+	local players = self:GetPlayers()
+	return players.LocalPlayer or players.PlayerAdded:Wait()
 end
 
 function Services:GetPlayerGui()
-	return self:GetLocalPlayer():WaitForChild("PlayerGui")
+	local player = self:GetLocalPlayer()
+	if not player then
+		return nil
+	end
+	return player:WaitForChild("PlayerGui")
 end
 
 function Services:GetPlayerBackpack()
-	return self:GetLocalPlayer():FindFirstChild("Backpack")
+	local player = self:GetLocalPlayer()
+	return player and player:FindFirstChild("Backpack")
 end
 
 function Services:GetPlayerCharacter()
-	return self:GetLocalPlayer().Character
+	local player = self:GetLocalPlayer()
+	return player and player.Character
 end
 
 function Services:GetHumanoidRootPart()

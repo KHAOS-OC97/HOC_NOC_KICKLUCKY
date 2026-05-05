@@ -9,11 +9,16 @@ local TabsSystem = require(script.Parent:WaitForChild("Tabs"))
 local UIManager = {}
 
 local Theme = Constants.Theme
-local player = Services:GetLocalPlayer()
-local PlayerGui = Services:GetPlayerGui()
 
 -- ====== CRIAR UI PRINCIPAL ======
 function UIManager:CreateMainUI()
+	local player = Services:GetLocalPlayer()
+	local PlayerGui = Services:GetPlayerGui()
+	if not player or not PlayerGui then
+		warn("[UIManager] Local player ou PlayerGui não está disponível no momento. A interface não pode ser criada.")
+		return nil
+	end
+
 	-- Limpar UI antiga
 	local SafeParent = PlayerGui
 	for _, v in pairs(SafeParent:GetChildren()) do
