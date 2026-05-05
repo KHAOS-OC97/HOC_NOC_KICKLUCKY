@@ -79,7 +79,10 @@ end
 
 function Services:GetNetwork()
 	local ReplicatedStorage = self:GetReplicatedStorage()
-	return ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Packages"):WaitForChild("Network")
+	local shared = ReplicatedStorage:FindFirstChild("Shared") or ReplicatedStorage:WaitForChild("Shared")
+	local packages = shared and (shared:FindFirstChild("Packages") or shared:WaitForChild("Packages"))
+	local network = packages and (packages:FindFirstChild("Network") or packages:WaitForChild("Network"))
+	return network
 end
 
 return Services
