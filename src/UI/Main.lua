@@ -15,7 +15,18 @@ function UIManager:CreateMainUI()
 	local player = Services:GetLocalPlayer()
 	local PlayerGui = Services:GetPlayerGui()
 	if not player or not PlayerGui then
-		warn("[UIManager] Local player ou PlayerGui não está disponível no momento. A interface não pode ser criada.")
+		warn("[UIManager] Local player ou PlayerGui não está disponível no momento. Tentando novamente...")
+		local elapsed = 0
+		while elapsed < 10 and (not player or not PlayerGui) do
+			task.wait(0.5)
+			elapsed = elapsed + 0.5
+			player = Services:GetLocalPlayer()
+			PlayerGui = Services:GetPlayerGui()
+		end
+	end
+
+	if not player or not PlayerGui then
+		warn("[UIManager] Não foi possível criar a interface. Verifique se o script está rodando no cliente.")
 		return nil
 	end
 

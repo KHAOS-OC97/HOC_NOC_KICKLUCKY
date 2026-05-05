@@ -19,7 +19,7 @@ function AutoTrain:Start()
 		while trainEnabled and currentTick == trainTickID and task.wait(Constants.Timing.PROXIMITY_CHECK) do
 			pcall(function()
 				local player = Services:GetLocalPlayer()
-				local char = player.Character
+				local char = player and player.Character
 				local hum = char and char:FindFirstChild("Humanoid")
 				local backpack = Services:GetPlayerBackpack()
 				local currentTool = char and char:FindFirstChildOfClass("Tool")
@@ -29,9 +29,9 @@ function AutoTrain:Start()
 				
 				-- Se não tem um peso válido, pegar do inventário
 				if not isHoldingValidWeight then
-					if currentTool then hum:UnequipTools() end
+					if currentTool and hum then hum:UnequipTools() end
 					
-					local slot1 = PlayerGui:FindFirstChild("Backpack") 
+					local slot1 = PlayerGui and PlayerGui:FindFirstChild("Backpack") 
 						and PlayerGui.Backpack:FindFirstChild("Bar") 
 						and PlayerGui.Backpack.Bar:FindFirstChild("Slot1")
 					
@@ -49,7 +49,7 @@ function AutoTrain:Start()
 					
 					task.wait(Constants.Timing.KICK_BUTTON_WAIT)
 					
-					if not char:FindFirstChildOfClass("Tool") and backpack and hum then
+					if char and not char:FindFirstChildOfClass("Tool") and backpack and hum then
 						for _, tool in pairs(backpack:GetChildren()) do
 							if tool:IsA("Tool") and Constants.ValidWeights[tool.Name] then
 								hum:EquipTool(tool)
@@ -69,7 +69,7 @@ function AutoTrain:Start()
 			-- Clicar em bonus
 			pcall(function()
 				local PlayerGui = Services:GetPlayerGui()
-				local kickUpgrades = PlayerGui:FindFirstChild("KickUpgrades")
+				local kickUpgrades = PlayerGui and PlayerGui:FindFirstChild("KickUpgrades")
 				if kickUpgrades then
 					for _, bonus in pairs(kickUpgrades:GetChildren()) do
 						if bonus.Name == "Bonus" or bonus.Name == "PopBonus" then

@@ -34,7 +34,12 @@ end
 
 function Services:GetLocalPlayer()
 	local players = self:GetPlayers()
-	return players.LocalPlayer or players.PlayerAdded:Wait()
+	local player = players.LocalPlayer
+	while not player do
+		player = players.LocalPlayer
+		task.wait(0.1)
+	end
+	return player
 end
 
 function Services:GetPlayerGui()
@@ -42,7 +47,14 @@ function Services:GetPlayerGui()
 	if not player then
 		return nil
 	end
-	return player:WaitForChild("PlayerGui")
+
+	local PlayerGui = player:FindFirstChild("PlayerGui")
+	while not PlayerGui do
+		PlayerGui = player:FindFirstChild("PlayerGui")
+		task.wait(0.1)
+	end
+
+	return PlayerGui
 end
 
 function Services:GetPlayerBackpack()

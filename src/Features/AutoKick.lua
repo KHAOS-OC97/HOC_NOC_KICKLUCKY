@@ -42,7 +42,7 @@ function AutoKick:Start(targetMutations)
 				-- 2. Enviar comando de kick
 				local wasTeleported = false
 				local PlayerGui = Services:GetPlayerGui()
-				local HUD = PlayerGui:FindFirstChild("HUD")
+				local HUD = PlayerGui and PlayerGui:FindFirstChild("HUD")
 				
 				for i = 1, 150 do
 					task.wait(Constants.Timing.KICK_BUTTON_WAIT)

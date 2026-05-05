@@ -29,6 +29,10 @@ local Validation = require(script.Parent:WaitForChild("Utils"):WaitForChild("Val
 Helpers:Log("Iniciando " .. Constants.SCRIPT_NAME .. " v" .. Constants.SCRIPT_VERSION .. "...", "INFO")
 
 local UI = UIManager:CreateMainUI()
+if not UI then
+	warn("[Main] Falha ao criar a UI. O script será interrompido.")
+	return
+end
 local targetMutations = {}
 
 -- ============================================
