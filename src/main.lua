@@ -1,9 +1,15 @@
-local PlayerUtils = require(script.Parent.utils.PlayerUtils)
-local Lists = require(script.Parent.config.Lists)
-local Theme = require(script.Parent.config.Theme)
-local GUIManager = require(script.Parent.ui.GUIManager)
-local AutoFeatures = require(script.Parent.systems.AutoFeatures)
-local Movement = require(script.Parent.systems.Movement)
+local moduleRoot = script
+while moduleRoot and not (moduleRoot:FindFirstChild("utils") and moduleRoot:FindFirstChild("config") and moduleRoot:FindFirstChild("systems") and moduleRoot:FindFirstChild("ui")) do
+    moduleRoot = moduleRoot.Parent
+end
+moduleRoot = moduleRoot or script.Parent
+
+local PlayerUtils = require(moduleRoot.utils.PlayerUtils)
+local Lists = require(moduleRoot.config.Lists)
+local Theme = require(moduleRoot.config.Theme)
+local GUIManager = require(moduleRoot.ui.GUIManager)
+local AutoFeatures = require(moduleRoot.systems.AutoFeatures)
+local Movement = require(moduleRoot.systems.Movement)
 
 local ui = GUIManager:BuildUI()
 local pages = ui.Pages

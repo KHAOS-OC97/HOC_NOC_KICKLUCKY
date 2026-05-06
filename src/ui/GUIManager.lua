@@ -51,7 +51,7 @@ local function createTabContainer(main)
     tabContainer.Size = UDim2.new(1, -16, 0, 36)
     tabContainer.Position = UDim2.new(0, 8, 0, 56)
     tabContainer.BackgroundColor3 = Theme.Surface
-    Instance.new("UICorner", tabContainer).CornerRadius = UDim.new(0, 8, 0, 0)
+    Instance.new("UICorner", tabContainer).CornerRadius = UDim.new(0, 8)
 
     local layout = Instance.new("UIListLayout")
     layout.Parent = tabContainer
@@ -70,7 +70,7 @@ local function createContentFrame(main)
     content.Position = UDim2.new(0, 8, 0, 98)
     content.BackgroundColor3 = Theme.Surface
     content.ClipsDescendants = true
-    Instance.new("UICorner", content).CornerRadius = UDim.new(0, 10, 0, 0)
+    Instance.new("UICorner", content).CornerRadius = UDim.new(0, 10)
     return content
 end
 
